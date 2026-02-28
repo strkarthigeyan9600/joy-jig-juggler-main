@@ -1,0 +1,58 @@
+import { Compass, MapPin, Sparkles } from "lucide-react";
+
+const HeroSection = () => {
+  return (
+    <section className="relative overflow-hidden py-20 md:py-32">
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/5" />
+      
+      <div className="container mx-auto px-4 relative z-10 text-center">
+        <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 text-sm font-medium text-primary mb-6">
+          <Compass className="w-4 h-4" />
+          AI-Powered Cultural Exploration
+        </div>
+
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 max-w-4xl mx-auto">
+          Discover the World's{" "}
+          <span className="text-primary italic">Cultural</span>{" "}
+          Treasures
+        </h1>
+
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
+          HeritQuest combines cutting-edge AI with deep cultural knowledge to create
+          an unforgettable exploration experience.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button className="flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+            <MapPin className="w-5 h-5" /> Start Exploring
+          </button>
+          <button className="flex items-center gap-2 border-2 border-foreground/20 px-8 py-3 rounded-full font-semibold text-base hover:bg-foreground/5 transition-colors">
+            <Sparkles className="w-5 h-5" /> Watch Demo
+          </button>
+        </div>
+
+        {/* Stats bar */}
+        <div className="mt-16 bg-gradient-to-r from-primary via-primary/90 to-accent rounded-2xl p-6 max-w-3xl mx-auto">
+          <p className="text-primary-foreground/80 text-sm mb-3">
+            Join thousands of cultural enthusiasts on their discovery journey.
+          </p>
+          <div className="grid grid-cols-3 gap-4">
+            {[
+              { label: "Heritage Sites", value: "2,500+" },
+              { label: "Active Explorers", value: "50K+" },
+              { label: "Stories Told", value: "10K+" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <div className="text-2xl md:text-3xl font-display font-bold text-primary-foreground">{stat.value}</div>
+                <div className="text-xs text-primary-foreground/70">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
