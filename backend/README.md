@@ -78,15 +78,18 @@ The server starts at **http://localhost:3001**.
 
 ## API Endpoints
 
-| Method | Endpoint                        | Description                          |
-| ------ | ------------------------------- | ------------------------------------ |
-| GET    | `/api/health`                   | Health check                         |
-| GET    | `/api/cards`                    | Fetch all cards                      |
-| GET    | `/api/cards/:id`                | Fetch single card by ID              |
-| POST   | `/api/cards`                    | Create a new card                    |
-| POST   | `/api/chat`                     | Chat (frontend's primary endpoint)   |
-| POST   | `/api/ai/generate-story`        | Generate historical story via Gemini |
-| POST   | `/api/ai/generate-video-script` | Generate video script via Gemini     |
+| Method | Endpoint                        | Description                                 |
+| ------ | ------------------------------- | ------------------------------------------- |
+| GET    | `/api/health`                   | Health check                                |
+| GET    | `/api/cards`                    | Fetch all cards                             |
+| GET    | `/api/cards/:id`                | Fetch single card by ID                     |
+| POST   | `/api/cards`                    | Create a new card                           |
+| POST   | `/api/chat`                     | Chat (frontend's primary endpoint)          |
+| GET    | `/api/map/data`                 | Map filters, markers, and map stats         |
+| GET    | `/api/stories/chapters`         | Story chapter list for chapter selector      |
+| POST   | `/api/stories/generate`         | Generate story for selected chapter/title    |
+| POST   | `/api/ai/generate-story`        | Generate historical story via Gemini         |
+| POST   | `/api/ai/generate-video-script` | Generate video script via Gemini             |
 
 ### POST /api/chat
 
@@ -109,6 +112,39 @@ Response: `{ "reply": "..." }`
 ```
 
 Response: `{ "success": true, "story": "..." }`
+
+### GET /api/map/data
+
+Response:
+
+```json
+{
+  "success": true,
+  "filters": ["All", "Heritage Sites", "Festivals", "Folk Arts"],
+  "markers": [{ "id": "red-fort-india", "lat": 28.6139, "lng": 77.209, "label": "Red Fort, India", "type": "Heritage Sites" }],
+  "stats": [{ "value": "500+", "label": "Heritage Sites" }]
+}
+```
+
+### GET /api/stories/chapters
+
+Response: `{ "success": true, "chapters": [{ "id": "legend-temple", "num": 1, "title": "The Legend of the Temple", "duration": "5 min" }] }`
+
+### POST /api/stories/generate
+
+Request body:
+
+```json
+{ "chapterId": "legend-temple" }
+```
+
+or
+
+```json
+{ "title": "The Sacred Temples of South India" }
+```
+
+Response: `{ "success": true, "title": "The Legend of the Temple", "story": "..." }`
 
 ### POST /api/ai/generate-video-script
 
