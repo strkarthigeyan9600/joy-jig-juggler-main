@@ -13,6 +13,8 @@ const { apiLimiter } = require("./middleware/rateLimiter");
 const cardRoutes = require("./routes/cardRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const mapRoutes = require("./routes/mapRoutes");
+const storyRoutes = require("./routes/storyRoutes");
 
 // ─── App initialisation ─────────────────────────────────────────────────────
 const app = express();
@@ -38,6 +40,8 @@ app.use("/api", apiLimiter); // Rate limiting on all /api routes
 app.use("/api/cards", cardRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/map", mapRoutes);
+app.use("/api/stories", storyRoutes);
 
 // ─── Health check ────────────────────────────────────────────────────────────
 app.get("/api/health", (req, res) => {

@@ -66,8 +66,13 @@ async function generateStory(title) {
     "- Include specific dates, names, and places where relevant\n" +
     "- Make it suitable for narration or educational content";
 
-  const result = await gemini.generateContent(prompt);
-  return result.response.text();
+  try {
+    const result = await gemini.generateContent(prompt);
+    return result.response.text();
+  } catch (err) {
+    console.warn(`[geminiService] generateStory fallback (${err?.message?.slice(0, 60)})`);
+    return getFallbackStory(title);
+  }
 }
 
 // ─── Video script generation ─────────────────────────────────────────────────
@@ -91,22 +96,24 @@ async function generateVideoScript(title) {
     '- "visuals": array of visual prompts for each scene (same length as scenes)\n' +
     '- "musicSuggestion": a single string suggesting background music style/genre';
 
-  const result = await gemini.generateContent(prompt);
-  const text = result.response.text();
-
-  // Parse the JSON from Gemini's response
   try {
-    // Strip markdown code fences if present
-    const cleaned = text.replace(/```json\s*/gi, "").replace(/```\s*/gi, "");
-    return JSON.parse(cleaned);
-  } catch {
-    // If parsing fails, return structured fallback from the raw text
-    return {
-      narration: text,
-      scenes: [`Scene about ${title}`],
-      visuals: [`Visual of ${title}`],
-      musicSuggestion: "Cinematic orchestral music",
-    };
+    const result = await gemini.generateContent(prompt);
+    const text = result.response.text();
+    try {
+      const cleaned = text.replace(/```json\s*/gi, "").replace(/```\s*/gi, "");
+      return JSON.parse(cleaned);
+    } catch {
+      return {
+        narration: text,
+        scenes: [`Scene about ${title}`],
+        visuals: [`Visual of ${title}`],
+        musicSuggestion: "Cinematic orchestral music",
+      };
+    }
+  } catch (err) {
+    // Gemini quota / network error — return rich offline fallback
+    console.warn(`[geminiService] generateVideoScript fallback (${err?.message?.slice(0, 60)})`);
+    return getFallbackVideoScript(title);
   }
 }
 

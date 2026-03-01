@@ -4,6 +4,7 @@ const geminiService = require("../services/geminiService");
 const { localResponder } = require("../utils/localKB");
 const ChatHistory = require("../models/ChatHistory");
 const { v4: uuidv4 } = require("uuid");
+const { suggestedQuestions } = require("../data/culturalData");
 
 /**
  * @route   POST /api/chat
@@ -72,4 +73,14 @@ const handleChat = asyncHandler(async (req, res) => {
   res.json({ reply });
 });
 
-module.exports = { handleChat };
+/**
+ * @route   GET /api/chat/suggestions
+ * @desc    Return a random set of suggested starter questions.
+ */
+const getSuggestedQuestions = asyncHandler(async (req, res) => {
+  // Return a shuffled subset of 4 questions
+  const shuffled = [...suggestedQuestions].sort(() => 0.5 - Math.random());
+  res.json({ success: true, questions: shuffled.slice(0, 4) });
+});
+
+module.exports = { handleChat, getSuggestedQuestions };
